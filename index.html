@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Daftar Trik Skateboard — Basic to Pro (52+ Trik)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#0f1724;
+    --bg2:#0b1a2b;
+    --card: rgba(255,255,255,0.06);
+    --accent1: linear-gradient(135deg,#ff8a00,#ff3d00);
+    --glass-border: rgba(255,255,255,0.08);
+    --muted: rgba(255,255,255,0.7);
+    --glass-blur: 10px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,Arial,sans-serif;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(30,80,120,0.15), transparent),
+                linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:#eef6ff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+  }
+  header{
+    max-width:1100px;
+    margin:0 auto 18px;
+    text-align:center;
+  }
+  h1{margin:0;font-size:26px;letter-spacing:0.2px}
+  p.lead{margin:8px 0 0;color:var(--muted);font-size:14px}
+  main.container{
+    max-width:1100px;
+    margin:18px auto 60px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:20px;
+  }
+
+  /* Left column: content */
+  .content{
+    min-width:0;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--glass-border);
+    border-radius:14px;
+    padding:18px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    margin-bottom:18px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{ transform: translateY(-6px); box-shadow:0 18px 40px rgba(2,6,23,0.75); }
+
+  .section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .section-title h2{font-size:18px;margin:0}
+  .tag{
+    background:linear-gradient(90deg,#132a4a,#0b3b5a);
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:12px;
+    color: #cfeaff;
+  }
+
+  /* Trick list */
+  .trick-list{ display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:10px;}
+  .trick{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:10px;
+    padding:10px;
+    border:1px solid rgba(255,255,255,0.03);
+    cursor: pointer;
+    transition: transform .14s ease, box-shadow .14s ease;
+  }
+  .trick:hover{ transform: translateY(-6px); box-shadow: 0 10px 22px rgba(0,0,0,0.6); }
+  .trick .name{ font-weight:600; font-size:14px; margin-bottom:6px;}
+  .trick .level{ font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .trick .desc{ display:none; font-size:13px; color: #e6f6ff; line-height:1.45; margin-top:8px;}
+
+  /* Right column: controls & legend */
+  aside.side{
+    position:relative;
+    top:0;
+    height:fit-content;
+    min-width:0;
+  }
+  .side .card{
+    padding:14px;
+  }
+  .controls .btn{
+    display:block;
+    width:100%;
+    border-radius:10px;
+    padding:10px 12px;
+    border:none;
+    font-weight:600;
+    background:var(--accent1);
+    color:white;
+    box-shadow: 0 6px 18px rgba(255,80,20,0.18);
+    cursor:pointer;
+    margin-bottom:10px;
+    text-align:center;
+  }
+  .muted-p{ color:var(--muted); font-size:13px; margin:8px 0 0;}
+  .legend{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .chip{ background: rgba(255,255,255,0.03); padding:8px 10px; border-radius:999px; font-size:13px; border:1px solid rgba(255,255,255,0.03);}
+
+  footer{max-width:1100px;margin:30px auto 80px;text-align:center;color:var(--muted);font-size:13px}
+
+  /* Responsive */
+  @media (max-width:980px){
+    main.container{ grid-template-columns: 1fr; padding-bottom:60px;}
+    aside.side{ order:2; margin-top:6px;}
+  }
+  /* Opened description style */
+  .trick.open { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); }
+  .trick.open .desc{ display:block; margin-top:8px; }
+  /* search input */
+  .search{
+    width:100%;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    color: #eaf7ff;
+    outline:none;
+    font-size:14px;
+    margin-bottom:10px;
+  }
+  .small{ font-size:12px; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Daftar Trik Skateboard — Dari Basic sampai Pro (52 Trik)</h1>
+  <p class="lead">Klik pada trik untuk melihat penjelasan singkat. Gunakan kotak pencarian untuk menemukan trik cepat.</p>
+</header>
+
+<main class="container">
+  <div class="content">
+    <!-- Sejarah singkat card -->
+    <section class="card">
+      <div class="section-title">
+        <h2>Sejarah Singkat Skateboard</h2>
+        <div class="tag">Sejarah</div>
+      </div>
+      <p style="margin:0;color:var(--muted);line-height:1.6">
+        Skateboard mulai dari percobaan peselancar di akhir 1940-an—1950-an untuk “berselancar di darat”. Perkembangan roda urethane (1970-an),
+        era Z-Boys dan pool skating, penemuan trik flatground oleh Rodney Mullen (1980-an), lalu masuk ke budaya global dan Olimpiade
+        — menjadikannya olahraga dan subkultur dunia. Di bawah ini kumpulan trik dari dasar hingga pro.
+      </p>
+    </section>
+
+    <!-- Trick sections rendered dynamically -->
+    <section class="card" id="tricksCard">
+      <div class="section-title">
+        <h2>Trik-Trik Skateboard</h2>
+        <div class="tag">52+ Trik</div>
+      </div>
+
+      <input id="search" class="search" placeholder="Cari trik (mis. kickflip, treflip, darkslide)..." />
+
+      <div id="trickList" class="trick-list" aria-live="polite">
+        <!-- rendered by JS -->
+      </div>
+      <p class="small">Tip: Klik nama trik untuk buka/ tutup. Scroll untuk melihat seluruh daftar.</p>
+    </section>
+  </div>
+
+  <aside class="side">
+    <div class="card controls">
+      <h3 style="margin:0 0 8px 0">Kontrol Cepat</h3>
+      <button class="btn" id="expandAll">Buka Semua</button>
+      <button class="btn" id="collapseAll" style="background:linear-gradient(135deg,#334155,#0f1724)">Tutup Semua</button>
+      <button class="btn" id="shuffle" style="background:linear-gradient(135deg,#0b8df0,#0b5bd8)">Acak 6 Trik</button>
+      <p class="muted-p">Filter level:</p>
+      <div class="legend">
+        <div class="chip" data-filter="basic">Basic</div>
+        <div class="chip" data-filter="intermediate">Intermediate</div>
+        <div class="chip" data-filter="advanced">Advanced</div>
+        <div class="chip" data-filter="pro">Pro</div>
+      </div>
+      <p class="small">Klik chip untuk tampilkan hanya level tersebut.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0">Difficulty</h3>
+      <p class="small">Penjelasan singkat tiap tingkat kesulitan:</p>
+      <div style="display:grid;gap:6px;margin-top:8px">
+        <div class="chip">Basic — Fondasi / kontrol papan</div>
+        <div class="chip">Intermediate — Kombinasi & variasi</div>
+        <div class="chip">Advanced — Trik kompleks & teknik</div>
+        <div class="chip">Pro — Trik sulit, berisiko tinggi, atau jarang</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0">Catatan</h3>
+      <p class="small">Catatan panjang untuk skater pemula memuat penjelasan bahwa untuk menjadi skater yang berkembang diperlukan mindset yang kuat berupa konsistensi latihan harian, keberanian yang dibangun secara bertahap, kemampuan menerima rasa takut sebagai bagian alami dari proses belajar, serta kesadaran untuk tidak membandingkan progres dengan orang lain, kemudian menjelaskan pentingnya perlengkapan dasar seperti helm bersertifikasi skate, pelindung siku–lutut–pergelangan tangan, sepatu dengan grip dan sol datar, serta papan berukuran ideal 8.0–8.25 inci agar pemula bisa beradaptasi dengan stabil, lalu memperinci fondasi teknik seperti latihan keseimbangan statis dan dinamis, gerakan pushing yang benar tanpa mongo pushing, teknik carving dan kickturn, serta penguasaan ollie sebagai pondasi seluruh trik street yang harus dipahami mulai dari pop, slide kaki depan, pengangkatan tubuh, hingga kontrol mendarat, kemudian menguraikan strategi progres pemula menuju menengah yang disusun bertahap dari stabil di papan, menguasai drop-off kecil, meningkatkan tinggi dan konsistensi ollie, memahami rotasi shuv-it dan pop shuv-it, melatih manual dan nose manual untuk meningkatkan kontrol pusat gravitasi, memperkuat kemampuan fakie dan switch riding, hingga melakukan putaran tubuh frontside dan backside 180 sebelum masuk ke flip trick, lalu menjelaskan berbagai kesalahan umum seperti kebiasaan melihat ke bawah yang mengganggu keseimbangan, pop yang kurang kuat, timing slide yang salah, latihan yang tidak terstruktur, serta memaksakan level trik saat rasa takut belum terkendali, dilanjutkan metode latihan efektif berupa latihan singkat tapi rutin, pembagian sesi latihan menjadi blok teknik, evaluasi melalui rekaman video, serta peningkatan sensasi kontrol papan lewat pemahaman bunyi pop, tekanan kaki, dan arah rotasi, kemudian merangkum daftar trik wajib pemula seperti ollie, shuv-it, pop shuv-it, frontside 180, backside 180, manual, nose manual, revert, dan powerslide sebagai dasar kontrol papan, serta trik lanjutan seperti kickflip, heelflip, varial flip, varial shuv-it, fakie bigspin, 50-50 grind, dan boardslide yang menjadi jembatan menuju level lebih tinggi, kemudian memberikan panduan keselamatan dan pencegahan cedera melalui teknik jatuh yang aman dengan menggulingkan tubuh, pemanasan sendi kaki dan pinggul, menjaga fokus, tidak memaksakan saat lelah, hingga memahami kapan harus berhenti, serta diakhiri penjelasan tentang kebiasaan penting skater yang cepat berkembang seperti menguasai dua stance normal dan fakie, memperbanyak sesi flatground untuk membangun kontrol penuh, fokus pada landing yang bersih ketimbang berhasil satu kali secara kebetulan, menjaga mental positif, bersikap sabar ketika mengalami stagnansi, dan terus menjaga motivasi karena setiap keberhasilan trik adalah hasil dari ratusan percobaan yang mendewasakan skill dan karakter seorang skater.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  © QAISER HAIMEN ZABRAN 9D
+</footer>
+
+<script>
+  // Data: 52 trik (name, level, description)
+  const tricks = [
+    // Basic (10)
+    {name:"Ollie", level:"basic", desc:"Trik dasar di mana skater menekan tail untuk 'pop' papan lalu menggeser kaki depan untuk menarik papan naik. Fondasi untuk hampir semua trik lainnya."},
+    {name:"Shuvit (Pop Shuvit)", level:"basic", desc:"Papan diputar 180° (shuvit). Pop shuvit menambahkan sentakan agar papan naik lebih tinggi. Tidak membalik papan."},
+    {name:"Manual", level:"basic", desc:"Menyeimbangkan papan hanya pada roda belakang (wheelie). Melatih keseimbangan dan kontrol kecepatan."},
+    {name:"Nose Manual", level:"basic", desc:"Versi manual pada roda depan. Membutuhkan keseimbangan depan-belakang dan kontrol tubuh yang halus."},
+    {name:"Kickturn", level:"basic", desc:"Belokan tajam menggunakan tail untuk memutar arah (sering dipakai di ramp/pool). Latihan kontrol dasar."},
+    {name:"Drop In", level:"basic", desc:"Masuk ke ramp atau bowl dari tepi dengan menempatkan salah satu kaki di tail dan melompat masuk. Teknik penting untuk vert skating."},
+    {name:"Shuvit Fakie", level:"basic", desc:"Melakukan shuvit saat meluncur maju dalam posisi fakie (mundur). Latihan orientasi dan kontrol."},
+    {name:"Pushing & Carving", level:"basic", desc:"Gerakan mendorong untuk mendapatkan kecepatan dan carving untuk belokan halus — pondasi untuk downhill dan park."},
+    {name:"50-50 Stall (basic grind prep)", level:"basic", desc:"Belajar menahan posisi di atas coping atau rail sebelum belajar grind. Persiapan untuk grind dasar."},
+    {name:"Boneless (basic grab)", level:"basic", desc:"Melepas satu kaki saat melompat dan memegang papan lalu mendarat kembali — latihan koordinasi dan pegangan."},
+
+    // Intermediate (12)
+    {name:"Frontside 180", level:"intermediate", desc:"Putaran 180° di mana tubuh dan papan berputar ke arah depan (frontside). Perlu timing pop dan putaran tubuh."},
+    {name:"Backside 180", level:"intermediate", desc:"Putaran 180° ke arah belakang (backside). Sering menjadi gerakan dasar sebelum trik kombinasi."},
+    {name:"Kickflip", level:"intermediate", desc:"Setelah ollie, kaki depan melakukan flick sehingga papan berputar 360° horizontal. Perlu gesekan kaki depan yang presisi."},
+    {name:"Heelflip", level:"intermediate", desc:"Versi kickflip menggunakan tumit untuk mem-flick papan ke arah luar. Rotasi mirip tapi feeling berbeda."},
+    {name:"Varial Kickflip", level:"intermediate", desc:"Kombinasi pop shuvit + kickflip sehingga papan berputar horizontal dan juga shuvit. Sinkronisasi kaki penting."},
+    {name:"Boardslide", level:"intermediate", desc:"Menggeser bagian tengah papan di rail/ledge dari sisi. Asal masuk harus presisi agar tidak tersangkut."},
+    {name:"50-50 Grind", level:"intermediate", desc:"Meluncur di rail dengan kedua truck menempel. Latihan dasar sebelum 5-0, smith, dan feeble."},
+    {name:"5-0 Grind", level:"intermediate", desc:"Grind dengan hanya truck belakang di rail. Butuh keseimbangan dan kontrol kecepatan."},
+    {name:"Nosegrab / Indy Grab", level:"intermediate", desc:"Menangkap bagian nose atau tengah papan saat melompat (grab). Cocok untuk park dan vert."},
+    {name:"Heelflip to Fakie", level:"intermediate", desc:"Heelflip yang mendarat ke posisi fakie — menuntut kontrol orientasi mendarat."},
+    {name:"Wallride", level:"intermediate", desc:"Mengendarai papan sementara bagian samping menyentuh dinding; perlu kecepatan dan keberanian."},
+    {name:"Revert", level:"intermediate", desc:"Putaran 180° cepat dengan kedua kaki di papan saat mendarat, sering dipakai setelah grind atau ledge trick."},
+
+    // Advanced (15)
+    {name:"360 Flip (Tre Flip)", level:"advanced", desc:"Gabungan 360 shuvit + kickflip. Papan melakukan rotasi 360° horizontal+sumbu flip — trik ikonik tingkat lanjut."},
+    {name:"Hardflip", level:"advanced", desc:"Perpaduan frontside shuvit dan kickflip sehingga papan 'melewati' kaki skater. Butuh timing flick rumit."},
+    {name:"Inward Heelflip", level:"advanced", desc:"Heelflip + backside shuvit; rotasi dan flip berlawanan arah, teknik sulit dan cepat."},
+    {name:"Backside Flip (Backside Kickflip)", level:"advanced", desc:"Backside 180 + kickflip; mengombinasikan rotasi tubuh dengan flip papan."},
+    {name:"Frontside Flip", level:"advanced", desc:"Frontside 180 + kickflip; variasi rotasi ke depan dengan flip."},
+    {name:"Late Flip", level:"advanced", desc:"Kickflip yang 'dilambatkan' — flick dilakukan setelah ollie naik, sering dipadukan dengan shove-it."},
+    {name:"Bigspin", level:"advanced", desc:"Gabungan pop shuvit 360° papan + putaran 180° tubuh; efek total 540° relatif tapi teknik berbeda."},
+    {name:"Bigspin Heelflip", level:"advanced", desc:"Bigspin + heelflip; kombinasi rotasi papan dan flip yang rumit."},
+    {name:"Impossible", level:"advanced", desc:"Papan menggulung vertikal di sekitar kaki belakang seperti pita melingkar — diciptakan oleh Rodney Mullen."},
+    {name:"Varial Heelflip", level:"advanced", desc:"Shuvit + heelflip; variasi dari varial kickflip tetapi dengan heelflip."},
+    {name:"Casper Flip", level:"advanced", desc:"Menangkap papan terbalik di udara (posisi casper) lalu melepaskan dan membalik kembali — memerlukan kontrol papan tinggi."},
+    {name:"Wallie", level:"advanced", desc:"Ollie dari sisi trotoar atau tepi naik ke permukaan vert/dinding; butuh timing dan kecepatan."},
+    {name:"Smith Grind", level:"advanced", desc:"Grind di mana truck depan berada di atas rail dan tail papan turun ke bawah; tampak stylish dan teknikal."},
+    {name:"Feeble Grind", level:"advanced", desc:"Truck belakang grind sambil truck depan menjuntai di bawah rail; variasi teknikal grind."},
+    {name:"Nollie", level:"advanced", desc:"Versi ollie dari nose (mendorong nose), berguna untuk variasi trik serta nollie flips."},
+
+    // Pro (15)
+    {name:"Laser Flip", level:"pro", desc:"360 varial kickflip (gabungan 360 shove + heelflip arah yang unik) sering dianggap sulit karena rotasi kompleks."},
+    {name:"Gazelle Flip", level:"pro", desc:"Papan melakukan 540° shuvit + 360 kickflip-like rotation — sangat langka dan sulit dieksekusi."},
+    {name:"Dolphin Flip", level:"pro", desc:"Pop shuvit yang memutar papan vertikal lalu flip membentuk gerakan seperti lumba-lumba; butuh flick unik."},
+    {name:"360 Hardflip", level:"pro", desc:"Hardflip yang juga memiliki elemen 360 rotasi papan — penggabungan yang membuatnya sangat teknikal."},
+    {name:"Bigspin Flip (540 Flip)", level:"pro", desc:"Variasi bigspin yang berputar lebih jauh, sering menuntut kombinasi shuvit dan flip yang rapih."},
+    {name:"540 Flip", level:"pro", desc:"Flip + 540 rotasi (papan/ badan), memerlukan kecepatan, ketinggian, dan kontrol orientasi mendarat."},
+    {name:"Nightmare Flip", level:"pro", desc:"Gabungan inward heelflip + additional rotation; variasi langka dengan arah flip yang 'menakutkan'."},
+    {name:"Big Heel (Bigspin Heel)", level:"pro", desc:"Bigspin varian dengan heelflip; papan melakukan rotasi shuvit + heelflip — koordinasi ekstrem."},
+    {name:"Gazelle Flip Late", level:"pro", desc:"Gazelle flip dengan late flip timing — menambahkan delay/varian flick pada trik langka."},
+    {name:"Triple Flip", level:"pro", desc:"Kickflip yang melakukan 3 kali putaran horizontal sebelum mendarat — butuh pop dan flick sangat kuat."},
+    {name:"Darkslide", level:"pro", desc:"Mendarat di rail/ledge dengan papan terbalik sehingga grip tape menghadap bawah; tergolong sangat berisiko."},
+    {name:"Impossible Varial (Pro)", level:"pro", desc:"Impossible + varial hybrid: papan menggulung sambil melakukan shuvit rotasi — kombinasi eksotis."},
+    {name:"720 Ollie/Spin", level:"pro", desc:"Putaran tubuh 720° di udara saat ollie/vert — ketinggian dan keberanian besar diperlukan (lebih bagi vert skaters)."},
+    {name:"Fakie Bigspin Flip", level:"pro", desc:"Bigspin flip dilakukan saat melaju fakie—mengubah orientasi dasar dan meningkatkan kesulitan."},
+    {name:"Handrail 360 Flip", level:"pro", desc:"Melakukan 360 flip di atas handrail: puncak kombinasi flip + grind + kontrol ekstrem."}
+  ];
+
+  // render
+  const listEl = document.getElementById('trickList');
+  function renderTricks(filter='all', search=''){
+    listEl.innerHTML = '';
+    const q = search.trim().toLowerCase();
+    const filtered = tricks.filter(t=>{
+      if(filter !== 'all' && t.level !== filter) return false;
+      if(q && !(t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    if(filtered.length === 0){
+      listEl.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);padding:12px;border-radius:8px;background:rgba(255,255,255,0.02)">Tidak ada trik ditemukan.</div>';
+      return;
+    }
+    filtered.forEach((t, idx)=>{
+      const el = document.createElement('div');
+      el.className = 'trick';
+      el.setAttribute('data-level', t.level);
+      el.setAttribute('tabindex','0');
+      el.innerHTML = `
+        <div class="name">${t.name}</div>
+        <div class="level">${t.level.toUpperCase()}</div>
+        <div class="desc">${t.desc}</div>
+      `;
+      el.addEventListener('click', ()=> el.classList.toggle('open'));
+      el.addEventListener('keydown', (ev)=> { if(ev.key === 'Enter' || ev.key === ' ') el.classList.toggle('open'); });
+      listEl.appendChild(el);
+    });
+  }
+
+  // initial render
+  renderTricks();
+
+  // search
+  const searchInput = document.getElementById('search');
+  let currentFilter = 'all';
+  searchInput.addEventListener('input', (e)=>{
+    renderTricks(currentFilter, e.target.value);
+  });
+
+  // controls
+  document.getElementById('expandAll').addEventListener('click', ()=>{
+    document.querySelectorAll('.trick').forEach(el=>el.classList.add('open'));
+  });
+  document.getElementById('collapseAll').addEventListener('click', ()=>{
+    document.querySelectorAll('.trick').forEach(el=>el.classList.remove('open'));
+  });
+  document.getElementById('shuffle').addEventListener('click', ()=>{
+    // show 6 random tricks expanded
+    const all = Array.from(document.querySelectorAll('.trick'));
+    all.forEach(el=>el.classList.remove('open'));
+    for(let i=0;i<6;i++){
+      const r = Math.floor(Math.random()*all.length);
+      all[r].classList.add('open');
+    }
+  });
+
+  // filter chips
+  document.querySelectorAll('.chip[data-filter]').forEach(chip=>{
+    chip.addEventListener('click', ()=> {
+      const f = chip.getAttribute('data-filter');
+      if(currentFilter === f){
+        currentFilter = 'all';
+        chip.style.outline = 'none';
+      } else {
+        currentFilter = f;
+        // highlight visual
+        document.querySelectorAll('.chip[data-filter]').forEach(c=>c.style.outline = 'none');
+        chip.style.outline = '2px solid rgba(255,255,255,0.06)';
+      }
+      renderTricks(currentFilter, searchInput.value);
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+
+  // keyboard accessibility: focus search on "/" press
+  window.addEventListener('keydown', (e)=>{
+    if(e.key === '/' && document.activeElement !== searchInput){
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+</script>
+
+</body>
+</html>
